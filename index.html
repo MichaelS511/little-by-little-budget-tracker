@@ -5,93 +5,115 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5eddf">
   <meta name="description" content="A cozy little place to save toward your goal and watch your dragon grow.">
-  <title>Little by little | Savings tracker</title>
+  <title>Little by little — a savings garden</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#home" aria-label="Little by little home"><span class="brand-mark" aria-hidden="true"></span><span>little by little</span></a>
-      <div class="topbar-right"><span class="today" id="todayLabel"></span><button class="icon-button" id="settingsButton" aria-label="Edit your goal and dragon" title="Edit goal and dragon">Edit</button></div>
+      <a class="brand" href="#home" aria-label="Little by little home"><span class="brand-mark">✳</span><span>little by little</span></a>
+      <div class="topbar-right"><span class="today" id="todayLabel"></span><button class="icon-button" id="settingsButton" aria-label="Edit your pet and goal" title="Edit pet and goal">⚙</button></div>
     </header>
 
     <main id="home">
       <section class="welcome-row">
-        <div><p class="eyebrow">SAVINGS AND SPENDING</p><h1>Your little plan</h1><p class="intro">Track the money you receive and spend, and see your goal get closer.</p></div>
-        <div class="streak-pill"><span class="sun-dot"></span><span><strong id="transactionCount">0</strong> money moves</span></div>
+        <div><p class="eyebrow">YOUR LITTLE SAVINGS GARDEN</p><h1>Hi, Sophie <span class="wave">✳</span></h1><p class="intro">A little saved today is a little more magic tomorrow.</p></div>
+        <div class="streak-pill"><span class="sun-dot"></span><span><strong id="saveCount">0</strong> little saves</span></div>
       </section>
 
-      <section class="dashboard" aria-label="Savings and spending dashboard">
+      <p class="hunger-alert" id="hungerAlert" role="status" aria-atomic="true"></p>
+
+      <section class="goal-card empty-garden" id="emptyGarden" aria-labelledby="emptyGardenTitle" hidden>
+        <h2 id="emptyGardenTitle">Your garden is empty</h2>
+        <p>Choose a pet and give it a savings goal.</p>
+        <button class="save-button" id="emptyAddGoalButton" type="button">+ New pet</button>
+      </section>
+
+      <section class="dashboard" id="petDashboard" aria-label="Savings dashboard">
         <article class="dragon-card">
-          <div class="scene-top"><span class="scene-label">DRAGON</span><span class="level-badge" id="levelBadge">LEVEL 1</span></div>
-          <div class="dragon-stage" id="dragonStage" aria-label="A baby dragon sitting on a small pile of coins">
+          <div class="scene-top"><span class="scene-label"><span class="sparkle" aria-hidden="true">✦</span> <span id="petSpecies">Dragon</span></span><span class="level-badge" id="levelBadge">LEVEL 1</span></div>
+          <div class="dragon-stage" id="dragonStage">
             <div class="sky-orb orb-one"></div><div class="sky-orb orb-two"></div>
-            <span class="floating-star star-a" aria-hidden="true"></span><span class="floating-star star-b" aria-hidden="true"></span><span class="floating-star star-c" aria-hidden="true"></span>
+            <span class="floating-star star-a">✦</span><span class="floating-star star-b">✧</span><span class="floating-star star-c">✦</span>
             <div class="dragon-wrap" id="dragonWrap">
-              <svg class="dragon" id="dragonArt" viewBox="0 0 300 250" role="img" aria-labelledby="dragonTitle dragonDesc">
-                <title id="dragonTitle">Ember the dragon</title><desc id="dragonDesc">A friendly little golden dragon resting on coins.</desc>
-                <ellipse cx="151" cy="221" rx="91" ry="16" fill="#b88245" opacity=".16"/>
-                <path class="tail" d="M205 178c37 2 42-23 28-38-8-8-21-8-28 0" fill="none" stroke="#d78445" stroke-width="22" stroke-linecap="round"/>
-                <path class="tail-tip" d="m231 133 15-17 4 22z" fill="#b95643"/>
-                <path d="M104 91 91 52l39 21M156 78l18-41 17 48" fill="#c96847" stroke="#8a493b" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M107 135c-26-28-48-21-49-2 15-7 25 2 31 22M188 138c24-30 45-22 45-3-13-7-24 4-29 23" fill="#d99a52" stroke="#a8633e" stroke-width="4" stroke-linejoin="round"/>
-                <ellipse cx="151" cy="166" rx="62" ry="49" fill="#e7a354" stroke="#a8633e" stroke-width="4"/>
-                <ellipse cx="154" cy="174" rx="34" ry="31" fill="#f4d18c"/>
-                <path d="M122 168q8-9 16 0M166 168q8-9 16 0" fill="none" stroke="#624537" stroke-width="4" stroke-linecap="round"/>
-                <path d="M145 184q9 8 18 0" fill="none" stroke="#a35445" stroke-width="3" stroke-linecap="round"/>
-                <path d="M113 121c-15-40 6-73 41-73 37 0 60 35 45 74-8 20-23 31-44 31-20 0-34-11-42-32" fill="#efb15e" stroke="#a8633e" stroke-width="4"/>
-                <path d="M133 60q-2-22 14-34 15 13 13 30M163 59q9-20 27-24 7 18-5 33" fill="#e38b4e" stroke="#a8633e" stroke-width="4" stroke-linejoin="round"/>
-                <ellipse cx="135" cy="105" rx="8" ry="11" fill="#fff9ec"/><ellipse cx="171" cy="105" rx="8" ry="11" fill="#fff9ec"/>
-                <ellipse cx="137" cy="107" rx="3.5" ry="6" fill="#463b34"/><ellipse cx="169" cy="107" rx="3.5" ry="6" fill="#463b34"/>
-                <circle cx="125" cy="121" r="7" fill="#dc8269" opacity=".72"/><circle cx="181" cy="121" r="7" fill="#dc8269" opacity=".72"/>
-                <path d="M126 207v8m20-6v8m31-9v8m18-12v8" stroke="#a8633e" stroke-width="5" stroke-linecap="round"/>
-                <path d="M101 151q-12 9-8 25M201 153q11 13 3 28" fill="none" stroke="#f7d38f" stroke-width="6" stroke-linecap="round" opacity=".8"/>
-              </svg>
+              <div class="dragon pet-sprite" id="petSprite" data-pet-type="Dragon" role="img" aria-label="Ember the Dragon"></div>
               <div class="coin-pile" id="coinPile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <span class="ground-line"></span>
             </div>
             <div class="coin-rain" id="coinRain" aria-hidden="true"></div>
           </div>
-          <div class="dragon-caption"><div><h2 id="petName">Ember</h2><p id="stageName">Tiny treasure keeper</p></div><span class="mood-tag">Happy</span></div>
+          <div class="dragon-caption"><div><h2 id="petName">Ember</h2><p id="stageName">Tiny treasure keeper</p></div><span class="mood-tag" id="moodTag"><span class="heart" id="moodIcon" aria-hidden="true">♥</span> <span id="moodLabel">happy</span></span></div>
         </article>
 
         <div class="right-column">
           <article class="goal-card">
-            <div class="card-heading"><div><p class="eyebrow">SAVINGS GOAL</p><h2 id="goalName">Pokémon booster box</h2><p class="deadline-label" id="deadlineLabel"></p></div><button class="text-button" id="editGoalButton">Edit</button></div>
-            <div class="care-card" id="petCareCard" data-care="well" role="status" aria-live="off">
-              <div class="care-hearts" id="heartMeter" role="img" aria-label="5 hearts"></div>
-              <div class="care-copy"><strong id="careTitle">Ember is feeling bright</strong><span id="careMessage">A little money-in now and then keeps her cared for.</span></div>
+            <label class="field-label goal-select-label" for="goalSelect">Your pets and savings goals</label>
+            <div class="goal-picker">
+              <select class="plain-input" id="goalSelect"><option>Something special · Ember</option></select>
+              <button class="new-goal-button" id="addGoalButton" type="button">+ New pet</button>
             </div>
-            <div class="amount-row"><div><span class="currency" id="currencySymbol">$</span><span class="saved-amount" id="savedAmount">0</span><span class="amount-divider"> / </span><span class="goal-amount" id="goalAmount">100</span></div><span class="percent" id="percentLabel">0%</span></div>
-            <div class="progress-track" role="progressbar" id="progressBar" aria-label="Savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div><span class="progress-spark" id="progressSpark" aria-hidden="true"></span></div>
-            <div class="progress-foot"><span id="growthNote">Every dollar brings her closer</span><span id="remainingLabel">$60 to go</span></div>
-            <button class="save-button" id="openSaveButton"><span class="button-coin" aria-hidden="true"></span> Add money <span class="button-plus">+</span></button>
-            <button class="remove-button" id="openRemoveButton">Log spending</button>
-            <p class="gentle-note">This tracker records practice amounts and does not move real money.</p>
+            <div class="card-heading"><h2 id="goalName">Something special</h2><button class="text-button" id="editGoalButton">Edit</button></div>
+            <div class="amount-row"><div><span class="currency" id="currencySymbol">$</span><span class="saved-amount" id="savedAmount">0</span><span class="amount-divider"> / </span><span class="goal-amount" id="goalAmount">60</span></div><span class="percent" id="percentLabel">0%</span></div>
+            <div class="progress-track" role="progressbar" id="progressBar" aria-label="Savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div><span class="progress-spark" id="progressSpark">✦</span></div>
+            <div class="progress-foot">
+              <span id="deadlineLabel">No deadline set</span>
+              <span id="remainingLabel">$60 to go</span>
+            </div>
+            <button class="save-button" id="openSaveButton"><span class="button-coin">◉</span> Add to savings <span class="button-plus">+</span></button>
+            <button class="remove-button" id="openRemoveButton">Remove from savings</button>
+            <p class="gentle-note"><span>✿</span> Just a pretend tracker. You’re in charge of the real coins.</p>
           </article>
-          <article class="milestone-card"><div class="milestone-icon" aria-hidden="true"></div><div class="milestone-copy"><p class="eyebrow">DRAGON PROGRESS</p><h3 id="nextMilestone">The next level is 2.</h3><p id="milestoneDetail">Saving money will help her grow.</p></div><div class="milestone-progress"><span id="nextLevel">2</span><small>LEVEL</small></div></article>
+          <article class="milestone-card"><div class="milestone-icon">✦</div><div class="milestone-copy"><p class="eyebrow">NEXT GROWTH MILESTONE</p><h3 id="nextMilestone">A little more sparkle</h3><p id="milestoneDetail">Save a bit more to see what happens.</p></div><div class="milestone-progress"><span id="nextLevel">2</span><small>LEVEL</small></div></article>
         </div>
       </section>
 
-      <section class="bottom-row"><div class="recent-card"><div class="recent-head"><div><p class="eyebrow">TRANSACTION HISTORY</p><h2>Money history</h2></div></div><ul id="saveHistory" class="save-history"><li class="empty-history">Your first money move will show up here.</li></ul></div></section>
+      <section class="bottom-row" id="petActivity"><div class="quote-card"><span class="quote-mark">“</span><p>Small steps count.<br><strong>Especially yours.</strong></p><span class="quote-flower">✿</span></div><div class="recent-card"><div class="recent-head"><div><p class="eyebrow">YOUR LITTLE WINS</p><h2>Recent activity</h2></div><span class="tiny-leaf">❋</span></div><ul id="saveHistory" class="save-history"><li class="empty-history">Your first little save will show up here.</li></ul></div></section>
+      <footer class="footer-note">Made for slow-and-steady magic <span>✳</span></footer>
     </main>
   </div>
 
   <dialog id="saveDialog" class="dialog-card">
-    <form method="dialog" class="dialog-close-form"><button class="close-button" aria-label="Close"></button></form>
-    <p class="eyebrow">MONEY IN</p><h2>Log money in</h2><p class="dialog-description">Name where the money came from and enter the amount.</p>
-    <form id="saveForm"><label class="field-label" for="saveName">What was it?</label><input class="plain-input" id="saveName" maxlength="40" placeholder="For example, chores" required><label class="field-label" for="saveInput">Amount</label><div class="input-wrap"><span>$</span><input id="saveInput" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="10.00" required></div><div class="quick-amounts"><button type="button" data-amount="1">+$1</button><button type="button" data-amount="5">+$5</button><button type="button" data-amount="10">+$10</button></div><button class="save-button dialog-submit" type="submit">Add money</button><p class="form-error" id="saveError" aria-live="polite"></p></form>
+    <form method="dialog" class="dialog-close-form"><button class="close-button" aria-label="Close">×</button></form>
+    <p class="eyebrow">FEED THE TREASURE PILE</p><h2>Add to savings</h2><p class="dialog-description" id="saveGoalDescription"></p>
+    <form id="saveForm"><label class="field-label" for="saveInput">Amount to save</label><div class="input-wrap"><span id="inputCurrency">$</span><input id="saveInput" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="5.00" required></div><div class="quick-amounts"><button type="button" data-amount="1">+$1</button><button type="button" data-amount="5">+$5</button><button type="button" data-amount="10">+$10</button></div><button class="save-button dialog-submit" type="submit">Save a little <span>✦</span></button><p class="form-error" id="saveError" aria-live="polite"></p></form>
   </dialog>
   <dialog id="removeDialog" class="dialog-card">
-    <form method="dialog" class="dialog-close-form"><button class="close-button" aria-label="Close"></button></form>
-    <p class="eyebrow">MONEY OUT</p><h2>Log spending</h2><p class="dialog-description">Name what you bought and enter the amount.</p>
-    <form id="removeForm"><label class="field-label" for="removeName">What did you buy?</label><input class="plain-input" id="removeName" maxlength="40" placeholder="e.g. slushie" required><label class="field-label" for="removeInput">Amount</label><div class="input-wrap"><span>$</span><input id="removeInput" type="number" min="0.01" step="0.01" inputmode="decimal" required></div><p class="balance-note">Available to spend: $<span id="removeBalance">0</span></p><button class="remove-confirm" type="submit">Log spending</button><p class="form-error" id="removeError" aria-live="polite"></p></form>
+    <form method="dialog" class="dialog-close-form"><button class="close-button" aria-label="Close">×</button></form>
+    <p class="eyebrow">ADJUST YOUR TREASURE PILE</p><h2>Take some back?</h2><p class="dialog-description" id="removeGoalDescription"></p>
+    <form id="removeForm"><label class="field-label" for="removeInput">Amount to remove</label><div class="input-wrap"><span>$</span><input id="removeInput" type="number" min="0.01" step="0.01" inputmode="decimal" required></div><p class="balance-note">Available to remove: $<span id="removeBalance">0</span></p><button class="remove-confirm" type="submit">Remove amount</button><p class="form-error" id="removeError" aria-live="polite"></p></form>
   </dialog>
-  <dialog id="settingsDialog" class="dialog-card">
-    <form method="dialog" class="dialog-close-form"><button class="close-button" aria-label="Close"></button></form>
-    <p class="eyebrow">GOAL SETTINGS</p><h2>Edit your plan</h2><p class="dialog-description">Choose what you are saving for, the amount, and the date you hope to reach it.</p>
-    <form id="settingsForm" class="settings-form"><label class="field-label" for="goalInput">Savings goal</label><input class="plain-input" id="goalInput" maxlength="40" required><label class="field-label" for="targetInput">Goal amount</label><div class="input-wrap"><span>$</span><input id="targetInput" type="number" min="1" step="0.01" required></div><label class="field-label" for="deadlineInput">Goal deadline</label><input class="plain-input" id="deadlineInput" type="date" required><label class="field-label" for="nameInput">Dragon name</label><input class="plain-input" id="nameInput" maxlength="18" required><button class="save-button dialog-submit" type="submit">Save plan</button></form>
+  <dialog id="settingsDialog" class="dialog-card" aria-labelledby="settingsTitle">
+    <form method="dialog" class="dialog-close-form"><button class="close-button" aria-label="Close">×</button></form>
+    <p class="eyebrow">MAKE IT YOURS</p><h2 id="settingsTitle">Your pet &amp; goal</h2>
+    <form id="settingsForm" class="settings-form">
+      <label class="field-label" for="petTypeInput">Pet type</label>
+      <select class="plain-input" id="petTypeInput">
+        <option>Dragon</option>
+        <option>Pegasus</option>
+        <option>Unicorn</option>
+        <option>Phoenix</option>
+        <option>Griffin</option>
+      </select>
+      <label class="field-label" for="nameInput">Pet’s name</label>
+      <input class="plain-input" id="nameInput" maxlength="18" required>
+      <label class="field-label" for="goalInput">Savings goal</label>
+      <input class="plain-input" id="goalInput" maxlength="32" required>
+      <label class="field-label" for="targetInput">Target amount</label>
+      <div class="input-wrap"><span>$</span><input id="targetInput" type="number" min="0.01" step="0.01" inputmode="decimal" required></div>
+      <label class="field-label" for="deadlineInput">Deadline</label>
+      <input class="plain-input" id="deadlineInput" type="date" max="9999-12-31" required>
+      <button class="save-button dialog-submit" type="submit"><span id="settingsSubmitLabel">Save my plan</span><span aria-hidden="true">✦</span></button>
+      <button class="text-button delete-pet-link" id="openDeletePetButton" type="button">Delete pet</button>
+    </form>
+  </dialog>
+  <dialog id="deletePetDialog" class="dialog-card" aria-labelledby="deletePetTitle" aria-describedby="deletePetDescription">
+    <h2 id="deletePetTitle">Delete this pet?</h2>
+    <p class="dialog-description" id="deletePetDescription"></p>
+    <form class="delete-pet-actions" id="deletePetForm" method="dialog">
+      <button class="new-goal-button" type="submit" value="cancel" autofocus>Cancel</button>
+      <button class="delete-pet-confirm" type="submit" value="delete">Delete pet</button>
+    </form>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
