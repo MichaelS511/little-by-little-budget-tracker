@@ -76,10 +76,10 @@
     for (const goal of goals) {
       const days = daysUntilDeadline(goal, today);
       if (days < 0) {
-        notices.push(`${goal.petName} is hungry and tired. The deadline for “${goal.goalName}” passed before you reached your target.`);
+        notices.push(`${goal.petName} is hungry and tired because the deadline for “${goal.goalName}” passed before you reached your target.`);
       } else if (days <= WARNING_DAYS) {
         const when = days === 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`;
-        notices.push(`“${goal.goalName}” is due ${when}. If you miss the target, ${goal.petName} will get hungry and lose their glow.`);
+        notices.push(`If you haven’t reached your savings target for “${goal.goalName}” by the deadline, which is ${when}, ${goal.petName} will get hungry and lose their glow.`);
       }
     }
 
@@ -95,8 +95,8 @@
     const proud = goal.saved >= goal.target;
     $('moodTag').classList.toggle('mood-tired', hungry);
     $('dragonStage').classList.toggle('pet-tired', hungry);
-    const pose = hungry ? 'Tired, with a dimmed glow.' : 'Resting on coins.';
-    petSprite.setAttribute('aria-label', `${goal.petName} the ${petTypeOf(goal)}. ${pose}`);
+    const pose = hungry ? 'looks tired and has lost their glow.' : 'is resting on a pile of coins.';
+    petSprite.setAttribute('aria-label', `${goal.petName} the ${petTypeOf(goal)} ${pose}`);
     $('moodIcon').textContent = hungry ? '😴' : worried ? '⏳' : proud ? '✦' : '♥';
     $('moodLabel').textContent = hungry ? 'hungry & tired' : worried ? 'worried' : proud ? 'proud' : 'happy';
   }
@@ -129,25 +129,25 @@
     $('progressFill').style.width = `${Math.min(100, percent)}%`;
     $('progressSpark').style.left = `${Math.min(100, percent)}%`;
     $('progressBar').setAttribute('aria-valuenow', String(Math.min(100, percent)));
-    $('remainingLabel').textContent = state.saved >= state.target ? 'Goal reached!' : `$${money(state.target - state.saved)} to go`;
+    $('remainingLabel').textContent = state.saved >= state.target ? 'You reached your goal.' : `$${money(state.target - state.saved)} to go`;
     const deadline = new Date(`${state.deadline}T00:00:00Z`);
     $('deadlineLabel').textContent = Number.isFinite(deadline.getTime())
       ? `Due ${deadlineFormat.format(deadline)}`
       : 'No deadline set';
     $('openRemoveButton').disabled = state.saved <= 0;
     $('levelBadge').textContent = `LEVEL ${level}`;
-    $('stageName').textContent = state.saved >= state.target ? 'Fully grown at level 5!' : stageNames[level - 1];
+    $('stageName').textContent = state.saved >= state.target ? 'Fully grown at level 5' : stageNames[level - 1];
     $('nextLevel').textContent = state.saved >= state.target ? '✓' : String(level + 1);
-    $('nextMilestone').textContent = state.saved >= state.target ? `${petName} is fully grown!` : ['A little more sparkle', 'Growing stronger', 'A golden glow-up', 'One last growth spurt'][level - 1];
+    $('nextMilestone').textContent = state.saved >= state.target ? `${petName} is fully grown` : `Help ${petName} reach level ${level + 1}`;
     const nextThreshold = Math.min(state.target, Math.ceil(level * state.target / 4));
-    $('milestoneDetail').textContent = state.saved >= state.target ? `${petName} reached level 5 and earned a mountain of treasure.` : `$${money(Math.max(0, nextThreshold - state.saved))} until the next level.`;
+    $('milestoneDetail').textContent = state.saved >= state.target ? `${petName} reached level 5 and earned a mountain of treasure.` : `Save another $${money(Math.max(0, nextThreshold - state.saved))} to reach the next level.`;
     $('dragonWrap').style.transform = `scale(${1 + (level - 1) * .045})`;
     $('coinPile').style.transform = `translateX(-50%) scale(${1 + (level - 1) * .15})`;
     $('coinPile').style.filter = level >= 4 ? 'drop-shadow(0 0 7px rgba(233,182,88,.65))' : '';
     fitAmounts();
     $('saveHistory').innerHTML = '';
     if (!state.history.length) {
-      const empty = document.createElement('li'); empty.className = 'empty-history'; empty.textContent = 'Your first little save will show up here.'; $('saveHistory').append(empty);
+      const empty = document.createElement('li'); empty.className = 'empty-history'; empty.textContent = 'When you add savings, you’ll see them here.'; $('saveHistory').append(empty);
     } else {
       state.history.slice(0, 4).forEach((item) => {
         const row = document.createElement('li');
@@ -184,7 +184,7 @@
     creatingGoal = create;
     const goal = activeGoal();
     $('openDeletePetButton').hidden = create;
-    $('settingsTitle').textContent = create ? 'New pet & savings goal' : 'Your pet & goal';
+    $('settingsTitle').textContent = create ? 'Set up a pet and a savings goal' : 'Edit your pet and savings goal';
     $('settingsSubmitLabel').textContent = create ? 'Create pet & goal' : 'Save my plan';
     goalInput.value = create ? '' : goal.goalName;
     $('targetInput').value = create ? '' : goal.target;
@@ -201,7 +201,7 @@
 
   $('todayLabel').textContent = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric' }).format(new Date());
   $('openSaveButton').addEventListener('click', () => {
-    $('saveGoalDescription').textContent = `Add to your savings for ${activeGoal().goalName}.`;
+    $('saveGoalDescription').textContent = `How much would you like to save toward “${activeGoal().goalName}”?`;
     $('saveInput').value = '';
     $('saveError').textContent = '';
     saveDialog.showModal();
@@ -210,7 +210,7 @@
   $('openRemoveButton').addEventListener('click', () => {
     const state = activeGoal();
     if (state.saved <= 0) return;
-    $('removeGoalDescription').textContent = `Choose how much to remove from your savings for ${state.goalName}.`;
+    $('removeGoalDescription').textContent = `How much would you like to take out of your savings for “${state.goalName}”?`;
     $('removeInput').value = '';
     $('removeInput').max = state.saved;
     $('removeBalance').textContent = money(state.saved);
@@ -224,7 +224,7 @@
   $('emptyAddGoalButton').addEventListener('click', () => openSettings(true));
   $('openDeletePetButton').addEventListener('click', () => {
     const { petName, goalName } = activeGoal();
-    $('deletePetDescription').textContent = `Delete ${petName} and the “${goalName}” goal? This permanently removes the savings and activity recorded for this goal.`;
+    $('deletePetDescription').textContent = `If you delete ${petName}, you’ll also permanently remove the “${goalName}” goal and its recorded savings and activity.`;
     deletePetDialog.showModal();
   });
   $('deletePetForm').addEventListener('submit', (event) => {
@@ -239,7 +239,7 @@
     renderGoalOptions();
     render();
     (goals.length ? goalSelect : $('emptyAddGoalButton')).focus();
-    showToast(`${petName} was deleted.`);
+    showToast(`You deleted ${petName} and their savings goal.`);
   });
   goalSelect.addEventListener('change', () => {
     activeGoalIndex = goalSelect.selectedIndex;
@@ -264,7 +264,7 @@
     const newLevel = Math.min(5, Math.floor((state.saved / state.target) * 4) + 1);
     if (newLevel > previousLevel) $('dragonWrap').classList.add('level-up');
     setTimeout(() => $('dragonWrap').classList.remove('level-up'), 1300);
-    showToast(state.saved >= state.target ? `Goal reached! ${state.petName} is so proud! ✨` : `+$${money(amount)} tucked into the treasure pile! ✨`);
+    showToast(state.saved >= state.target ? `${state.petName} is proud of you for reaching your savings goal.` : `You added $${money(amount)} to your savings for “${state.goalName}”.`);
   });
 
   $('removeForm').addEventListener('submit', (event) => {
@@ -277,7 +277,7 @@
     state.history.unshift({ amount, type: 'remove', date: new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date()) });
     state.history = state.history.slice(0, 8);
     persist(); render(); removeDialog.close();
-    showToast(`−$${money(amount)} removed from savings.`);
+    showToast(`You took $${money(amount)} out of your savings for “${state.goalName}”.`);
   });
 
   $('settingsForm').addEventListener('submit', (event) => {
@@ -310,7 +310,7 @@
     render();
     settingsDialog.close();
     if (wasEmpty) goalSelect.focus();
-    showToast(creatingGoal ? `${petName} is ready to save with you!` : 'Your little plan is all set.');
+    showToast(creatingGoal ? `${petName} is ready to help you save for “${goalName}”.` : `You saved your changes to “${goalName}”.`);
   });
 
   [saveDialog, removeDialog, settingsDialog].forEach(dialog => dialog.addEventListener('click', event => {

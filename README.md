@@ -1,6 +1,6 @@
 # Little by little
 
-A small, dependency-free savings goal and virtual dragon website for Sophie.
+A small, dependency-free savings game with virtual pets.
 
 ## Publish with GitHub Pages
 
